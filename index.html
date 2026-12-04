@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5A0E18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="4 tedni">
+<title>Prehiti januar — 4-tedenski koledar</title>
+<style>
+  @font-face { font-family: "Playfair"; src: url("fonts/PlayfairDisplay.ttf") format("truetype"); font-weight: 400 900; }
+  @font-face { font-family: "Playfair"; src: url("fonts/PlayfairDisplay-Italic.ttf") format("truetype"); font-weight: 400 900; font-style: italic; }
+  @font-face { font-family: "Inter"; src: url("fonts/Inter_18pt-Regular.ttf") format("truetype"); font-weight: 400; }
+  @font-face { font-family: "Inter"; src: url("fonts/Inter_18pt-Medium.ttf") format("truetype"); font-weight: 500; }
+  @font-face { font-family: "Inter"; src: url("fonts/Inter_18pt-SemiBold.ttf") format("truetype"); font-weight: 600; }
+
+  :root {
+    --bordo: #5A0E18;
+    --rdeca: #8E1B26;
+    --rdeca-svetla: #C9727A;
+    --gorcica: #D9A33E;
+    --krema: #F7EFE2;
+    --krema-temna: #EEDFC6;
+    --rjava: #3A2219;
+    --rjava-svetla: #8A6A58;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: "Inter", system-ui, sans-serif; color: var(--rjava); background: var(--krema); }
+
+  /* ---------- telefon / zaslon ---------- */
+  .print-only { display: none; }
+  .head {
+    background: var(--bordo); color: var(--krema);
+    padding: calc(28px + env(safe-area-inset-top)) 22px 26px;
+  }
+  .naslov { font-family: "Playfair", serif; font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: .5px; }
+  .podnaslov { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--krema-temna); }
+  .podnaslov b { color: var(--gorcica); font-weight: 600; }
+
+  main { padding: 20px 16px 40px; max-width: 520px; margin: 0 auto; }
+
+  .cilj label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--rdeca); }
+  .cilj input {
+    width: 100%; margin-top: 6px; padding: 8px 2px; border: 0; border-bottom: 2px solid var(--rjava);
+    background: transparent; font: 500 18px "Inter", sans-serif; color: var(--rjava); outline: none; border-radius: 0;
+  }
+  .cilj input::placeholder { color: var(--rjava-svetla); font-weight: 400; }
+
+  .stevec { margin: 22px 0 10px; display: flex; justify-content: space-between; align-items: baseline; }
+  .stevec span { font-size: 13px; color: var(--rjava-svetla); }
+  .stevec strong { font-family: "Playfair", serif; font-size: 26px; color: var(--bordo); }
+
+  .teden { margin-top: 12px; }
+  .teden-ime { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--rjava-svetla); margin-bottom: 6px; }
+  .vrsta { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .dan {
+    position: relative; aspect-ratio: 1 / 1.1; border: 0; border-radius: 8px;
+    background: var(--krema-temna); color: var(--rjava); font: 600 14px "Inter", sans-serif;
+    display: flex; align-items: flex-start; justify-content: flex-start; padding: 6px 7px;
+    cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .08s;
+  }
+  .dan:active { transform: scale(.94); }
+  .dan.izbran { box-shadow: 0 0 0 2px var(--rjava) inset; }
+  .dan.opravljen { background: var(--bordo); color: var(--krema-temna); }
+  .dan.opravljen::after {
+    content: ""; position: absolute; left: 50%; top: 56%; width: 34%; height: 18%;
+    border-left: 3px solid var(--gorcica); border-bottom: 3px solid var(--gorcica);
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+  .dan.ima-opombo::before {
+    content: ""; position: absolute; right: 6px; top: 7px; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--gorcica);
+  }
+  .dan.zadnji:not(.opravljen) { background: var(--gorcica); color: var(--bordo); }
+
+  .opomba { margin-top: 22px; }
+  .opomba label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--rdeca); }
+  .opomba textarea {
+    width: 100%; margin-top: 6px; min-height: 70px; padding: 10px 12px; border: 1.5px solid var(--krema-temna);
+    border-radius: 8px; background: #FBF6EE; font: 400 15px/1.4 "Inter", sans-serif; color: var(--rjava); resize: vertical; outline: none;
+  }
+  .opomba textarea:focus { border-color: var(--rjava-svetla); }
+  .namig { font-size: 12px; color: var(--rjava-svetla); margin-top: 6px; }
+
+  .gumbi { margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .gumb {
+    flex: 1 1 auto; text-align: center; padding: 13px 16px; border-radius: 999px; text-decoration: none;
+    font: 600 14px "Inter", sans-serif; border: 2px solid var(--bordo); background: var(--bordo); color: var(--krema); cursor: pointer;
+  }
+  .gumb.svetel { background: transparent; color: var(--bordo); }
+
+  .pomoc { margin-top: 28px; padding: 16px; border-radius: 10px; background: #FBF6EE; font-size: 13.5px; line-height: 1.5; }
+  .pomoc b { color: var(--bordo); }
+  .znova { margin-top: 18px; background: none; border: 0; color: var(--rjava-svetla); font: 400 12px "Inter", sans-serif; text-decoration: underline; cursor: pointer; }
+  .podpis { margin-top: 30px; text-align: center; font-family: "Playfair", serif; font-style: italic; color: var(--rdeca); font-size: 15px; }
+
+  /* ---------- tisk: A4 ležeče ---------- */
+  @page { size: A4 landscape; margin: 0; }
+  @media print {
+    html, body { width: 297mm; height: 210mm; background: var(--krema); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .screen-only { display: none !important; }
+    .print-only { display: block; }
+    .list { position: relative; width: 297mm; height: 210mm; display: flex; padding: 12mm 12mm 11mm; gap: 9mm; }
+    .pas {
+      width: 44mm; flex: none; background: var(--bordo); color: var(--krema); border-radius: 3mm;
+      display: flex; flex-direction: row; align-items: flex-end; gap: 3.5mm; padding: 9mm 6mm 9mm 7mm;
+    }
+    .pas > div { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+    .pas .p-naslov { font-family: "Playfair", serif; font-weight: 800; font-size: 34pt; line-height: 1; letter-spacing: .5pt; }
+    .pas .p-pod { font-size: 10pt; line-height: 1.5; color: var(--krema-temna); }
+    .pas .p-pod b { color: var(--gorcica); font-weight: 600; }
+    .pas .p-podpis { align-self: flex-start; font-family: "Playfair", serif; font-style: italic; font-size: 10pt; color: var(--rdeca-svetla); }
+    .desno { flex: 1; display: flex; flex-direction: column; }
+    .p-cilj { display: flex; align-items: flex-end; gap: 4mm; height: 14mm; margin-bottom: 5mm; }
+    .p-cilj span { font-size: 9pt; font-weight: 600; letter-spacing: 1.6pt; text-transform: uppercase; color: var(--rdeca); white-space: nowrap; padding-bottom: 1mm; }
+    .p-cilj i { flex: 1; border-bottom: .5mm solid var(--rjava); }
+    .p-mreza { flex: 1; display: grid; grid-template-columns: 15mm repeat(7, 1fr); grid-template-rows: repeat(4, 1fr); gap: 2.6mm; }
+    .p-teden { display: flex; align-items: center; justify-content: center; }
+    .p-teden span { transform: rotate(-90deg); white-space: nowrap; font-size: 8pt; font-weight: 600; letter-spacing: 1.6pt; text-transform: uppercase; color: var(--rjava-svetla); }
+    .p-dan { position: relative; background: #FBF6EE; border: .35mm solid var(--krema-temna); border-radius: 2mm; padding: 2.2mm 2.6mm; }
+    .p-dan small { font-size: 7pt; font-weight: 600; letter-spacing: 1pt; color: var(--rjava-svetla); }
+    .p-dan small b { font-family: "Playfair", serif; font-size: 13pt; font-weight: 700; color: var(--bordo); letter-spacing: 0; margin-left: .6mm; }
+    .p-dan .kv { position: absolute; right: 2.6mm; bottom: 2.6mm; width: 6mm; height: 6mm; border: .45mm solid var(--rdeca-svetla); border-radius: 1.2mm; }
+    .p-dan.zadnji { background: var(--gorcica); border-color: var(--gorcica); }
+    .p-dan.zadnji small, .p-dan.zadnji small b { color: var(--bordo); }
+    .p-dan.zadnji .kv { border-color: var(--bordo); }
+    .p-dan.zadnji em { position: absolute; left: 2.6mm; right: 10mm; bottom: 2.4mm; line-height: 1.15; font-family: "Playfair", serif; font-style: italic; font-size: 10pt; color: var(--bordo); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= TELEFON ================= -->
+<header class="head screen-only">
+  <h1 class="naslov">PREHITI<br>JANUAR</h1>
+  <p class="podnaslov">4 tedni. Brez ekstremov.<br><b>Brez čakanja na 1. januar.</b></p>
+</header>
+
+<main class="screen-only">
+  <div class="cilj">
+    <label for="cilj">Moj cilj</label>
+    <input id="cilj" type="text" maxlength="80" placeholder="npr. 30 min hoje na dan" autocomplete="off">
+  </div>
+
+  <div class="stevec"><span>Tapni dan, ko ga opraviš.</span><strong id="stevec">0 / 28</strong></div>
+
+  <div id="tedni"></div>
+
+  <div class="opomba">
+    <label for="opomba" id="opomba-naslov">Opomba — dan 1</label>
+    <textarea id="opomba" maxlength="300" placeholder="Kaj je bilo danes? Kako je šlo?"></textarea>
+    <p class="namig">Vse se shrani samo na tvoj telefon.</p>
+  </div>
+
+  <div class="gumbi">
+    <a class="gumb" href="koledar.pdf" download>PDF za tisk</a>
+  </div>
+
+  <div class="pomoc">
+    <b>Da ti kljukice ostanejo:</b> odpri to stran v Safariju ali Chromu (ne v Instagramu) in jo dodaj na začetni zaslon.<br>
+    iPhone: <b>Deli → Dodaj na začetni zaslon</b>.<br>
+    Android: <b>⋮ → Dodaj na začetni zaslon</b>.
+  </div>
+
+  <button class="znova" id="znova" type="button">Začni znova</button>
+  <p class="podpis">@maja_sedej</p>
+</main>
+
+<!-- ================= TISK (A4 ležeče) ================= -->
+<div class="list print-only">
+  <aside class="pas">
+    <div class="p-naslov">PREHITI JANUAR</div>
+    <div class="p-pod">4 tedni. Brez ekstremov.<br><b>Brez čakanja na 1. januar.</b></div>
+    <div class="p-podpis">@maja_sedej</div>
+  </aside>
+  <section class="desno">
+    <div class="p-cilj"><span>Moj cilj:</span><i></i></div>
+    <div class="p-mreza" id="p-mreza"></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var KEY = "prehiti-januar-v1";
+  var stanje;
+  try { stanje = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { stanje = {}; }
+  stanje.dni = stanje.dni || {};
+  stanje.opombe = stanje.opombe || {};
+  var izbran = 1;
+
+  function shrani() { try { localStorage.setItem(KEY, JSON.stringify(stanje)); } catch (e) {} }
+
+  // tisk
+  var pm = document.getElementById("p-mreza"), h = "";
+  for (var t = 0; t < 4; t++) {
+    h += '<div class="p-teden"><span>' + (t + 1) + '. teden</span></div>';
+    for (var d = 1; d <= 7; d++) {
+      var n = t * 7 + d;
+      h += '<div class="p-dan' + (n === 28 ? ' zadnji' : '') + '"><small>DAN<b>' + n + '</b></small>' +
+           (n === 28 ? '<em>Januar, kar pridi.</em>' : '') + '<span class="kv"></span></div>';
+    }
+  }
+  pm.innerHTML = h;
+
+  // telefon
+  var wrap = document.getElementById("tedni"), html = "";
+  for (var w = 0; w < 4; w++) {
+    html += '<div class="teden"><div class="teden-ime">' + (w + 1) + '. teden</div><div class="vrsta">';
+    for (var k = 1; k <= 7; k++) {
+      var m = w * 7 + k;
+      html += '<button type="button" class="dan' + (m === 28 ? ' zadnji' : '') + '" data-dan="' + m + '" aria-label="Dan ' + m + '">' + m + '</button>';
+    }
+    html += '</div></div>';
+  }
+  wrap.innerHTML = html;
+
+  var gumbi = wrap.querySelectorAll(".dan");
+  var cilj = document.getElementById("cilj");
+  var opomba = document.getElementById("opomba");
+  var opombaNaslov = document.getElementById("opomba-naslov");
+
+  function osvezi() {
+    var st = 0;
+    for (var i = 0; i < gumbi.length; i++) {
+      var g = gumbi[i], n = +g.dataset.dan;
+      var ok = !!stanje.dni[n];
+      if (ok) st++;
+      g.classList.toggle("opravljen", ok);
+      g.classList.toggle("ima-opombo", !!stanje.opombe[n]);
+      g.classList.toggle("izbran", n === izbran);
+      g.setAttribute("aria-pressed", ok ? "true" : "false");
+    }
+    document.getElementById("stevec").textContent = st + " / 28";
+    opombaNaslov.textContent = "Opomba — dan " + izbran;
+    opomba.value = stanje.opombe[izbran] || "";
+  }
+
+  wrap.addEventListener("click", function (e) {
+    var g = e.target.closest(".dan");
+    if (!g) return;
+    var n = +g.dataset.dan;
+    if (n === izbran || !stanje.dni[n]) {
+      if (stanje.dni[n]) delete stanje.dni[n]; else stanje.dni[n] = 1;
+    }
+    izbran = n;
+    shrani(); osvezi();
+  });
+
+  cilj.value = stanje.cilj || "";
+  cilj.addEventListener("input", function () { stanje.cilj = cilj.value; shrani(); });
+  opomba.addEventListener("input", function () {
+    if (opomba.value.trim()) stanje.opombe[izbran] = opomba.value; else delete stanje.opombe[izbran];
+    shrani();
+    for (var i = 0; i < gumbi.length; i++) if (+gumbi[i].dataset.dan === izbran) gumbi[i].classList.toggle("ima-opombo", !!stanje.opombe[izbran]);
+  });
+
+  document.getElementById("znova").addEventListener("click", function () {
+    if (confirm("Res začneš znova? Kljukice, cilj in opombe se izbrišejo.")) {
+      stanje = { dni: {}, opombe: {} }; izbran = 1; cilj.value = ""; shrani(); osvezi();
+    }
+  });
+
+  // prvi nekljukani dan je izbran ob odprtju
+  for (var z = 1; z <= 28; z++) { if (!stanje.dni[z]) { izbran = z; break; } }
+  osvezi();
+})();
+</script>
+</body>
+</html>
