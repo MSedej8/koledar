@@ -103,7 +103,7 @@
     .print-only { display: block; }
     .list { position: relative; width: 297mm; height: 210mm; display: flex; padding: 12mm 12mm 11mm; gap: 9mm; }
     .pas {
-      width: 44mm; flex: none; background: var(--bordo); color: var(--krema); border-radius: 3mm;
+      width: 52mm; flex: none; background: var(--bordo); color: var(--krema); border-radius: 3mm;
       display: flex; flex-direction: row; align-items: flex-end; gap: 3.5mm; padding: 9mm 6mm 9mm 7mm;
     }
     .pas > div { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
@@ -125,7 +125,7 @@
     .p-dan.zadnji { background: var(--gorcica); border-color: var(--gorcica); }
     .p-dan.zadnji small, .p-dan.zadnji small b { color: var(--bordo); }
     .p-dan.zadnji .kv { border-color: var(--bordo); }
-    .p-dan.zadnji em { position: absolute; left: 2.6mm; right: 10mm; bottom: 2.4mm; line-height: 1.15; font-family: "Playfair", serif; font-style: italic; font-size: 10pt; color: var(--bordo); }
+    .p-dan.zadnji em { position: absolute; left: 2.6mm; right: 2.6mm; bottom: 10.5mm; line-height: 1.15; font-family: "Playfair", serif; font-style: italic; font-size: 9.5pt; color: var(--bordo); }
   }
 </style>
 </head>
@@ -134,7 +134,7 @@
 <!-- ================= TELEFON ================= -->
 <header class="head screen-only">
   <h1 class="naslov">PREHITI<br>JANUAR</h1>
-  <p class="podnaslov">4 tedni. Brez ekstremov.<br><b>Brez čakanja na 1. januar.</b></p>
+  <p class="podnaslov">Začni oblikovat male navade že danes.<br>28 dni prednosti.<br><b>Brez čakanja na 1. januar.</b></p>
 </header>
 
 <main class="screen-only">
@@ -171,7 +171,7 @@
 <div class="list print-only">
   <aside class="pas">
     <div class="p-naslov">PREHITI JANUAR</div>
-    <div class="p-pod">4 tedni. Brez ekstremov.<br><b>Brez čakanja na 1. januar.</b></div>
+    <div class="p-pod">Začni oblikovat male navade že danes.<br>28 dni prednosti.<br><b>Brez čakanja na 1. januar.</b></div>
     <div class="p-podpis">@maja_sedej</div>
   </aside>
   <section class="desno">
@@ -198,7 +198,7 @@
     for (var d = 1; d <= 7; d++) {
       var n = t * 7 + d;
       h += '<div class="p-dan' + (n === 28 ? ' zadnji' : '') + '"><small>DAN<b>' + n + '</b></small>' +
-           (n === 28 ? '<em>Januar, kar pridi.</em>' : '') + '<span class="kv"></span></div>';
+           (n === 28 ? '<em>Že 28 dni v prednosti. Zdaj pa samo dalje.</em>' : '') + '<span class="kv"></span></div>';
     }
   }
   pm.innerHTML = h;
