@@ -95,6 +95,42 @@
   .znova { margin-top: 18px; background: none; border: 0; color: var(--rjava-svetla); font: 400 12px "Inter", sans-serif; text-decoration: underline; cursor: pointer; }
   .podpis { margin-top: 30px; text-align: center; font-family: "Playfair", serif; font-style: italic; color: var(--rdeca); font-size: 15px; }
 
+  .dan .sporocilo { display: none; }
+
+  /* ---------- ležeče: računalnik / obrnjen telefon (kot PDF) ---------- */
+  @media screen and (min-width: 700px) and (orientation: landscape) {
+    body { display: flex; gap: 26px; padding: 24px; min-height: 100vh; align-items: flex-start; }
+    .head {
+      position: sticky; top: 24px; flex: none; height: calc(100vh - 48px); min-height: 430px;
+      border-radius: 12px; padding: 26px 20px 26px 24px;
+      display: flex; flex-direction: row; align-items: flex-end; gap: 12px;
+    }
+    .head .naslov, .head .podnaslov { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+    .head .naslov { font-size: clamp(34px, 7vh, 64px); }
+    .head .naslov br { display: none; }
+    .head .podnaslov { margin: 0; font-size: 14px; }
+    main { flex: 1; max-width: none; margin: 0; padding: 0 0 30px; }
+    .cilj { display: flex; align-items: flex-end; gap: 14px; }
+    .cilj label { white-space: nowrap; padding-bottom: 10px; }
+    .stevec { margin: 18px 0 4px 38px; }
+    .teden { display: grid; grid-template-columns: 28px 1fr; gap: 10px; margin-top: 10px; }
+    .teden-ime { writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; margin: 0; }
+    .vrsta { gap: 10px; }
+    .dan {
+      aspect-ratio: auto; height: clamp(78px, 17vh, 160px); flex-direction: column; justify-content: space-between;
+      background: #FBF6EE; border: 1.5px solid var(--krema-temna); border-radius: 10px; padding: 10px 12px;
+    }
+    .dan .st { font-family: "Playfair", serif; font-size: 20px; font-weight: 700; color: var(--bordo); }
+    .dan.opravljen .st { color: var(--krema-temna); }
+    .dan.zadnji:not(.opravljen) { border-color: var(--gorcica); }
+    .dan .sporocilo { display: block; text-align: left; font: italic 500 14px/1.2 "Playfair", serif; color: var(--bordo); }
+    .dan.opravljen .sporocilo { color: var(--gorcica); }
+    .dan.opravljen::after { top: 58%; width: 26%; height: 14%; }
+    .dan.zadnji.opravljen::after { left: auto; right: 14px; top: 24px; width: 22px; height: 11px; transform: rotate(-45deg); }
+    .opomba, .gumbi, .pomoc, .znova { margin-left: 38px; max-width: 640px; }
+    .podpis { text-align: left; margin-left: 38px; }
+  }
+
   /* ---------- tisk: A4 ležeče ---------- */
   @page { size: A4 landscape; margin: 0; }
   @media print {
@@ -133,7 +169,7 @@
 
 <!-- ================= TELEFON ================= -->
 <header class="head screen-only">
-  <h1 class="naslov">PREHITI<br>JANUAR</h1>
+  <h1 class="naslov">PREHITI <br>JANUAR</h1>
   <p class="podnaslov">Začni oblikovat male navade že danes.<br>28 dni prednosti.<br><b>Brez čakanja na 1. januar.</b></p>
 </header>
 
@@ -209,7 +245,7 @@
     html += '<div class="teden"><div class="teden-ime">' + (w + 1) + '. teden</div><div class="vrsta">';
     for (var k = 1; k <= 7; k++) {
       var m = w * 7 + k;
-      html += '<button type="button" class="dan' + (m === 28 ? ' zadnji' : '') + '" data-dan="' + m + '" aria-label="Dan ' + m + '">' + m + '</button>';
+      html += '<button type="button" class="dan' + (m === 28 ? ' zadnji' : '') + '" data-dan="' + m + '" aria-label="Dan ' + m + '"><span class="st">' + m + '</span>' + (m === 28 ? '<span class="sporocilo">Že 28 dni v prednosti. Zdaj pa samo dalje.</span>' : '') + '</button>';
     }
     html += '</div></div>';
   }
