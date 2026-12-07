@@ -92,6 +92,7 @@
 
   .pomoc { margin-top: 28px; padding: 16px; border-radius: 10px; background: #FBF6EE; font-size: 13.5px; line-height: 1.5; }
   .pomoc b { color: var(--bordo); }
+  .pomoc p + p { margin-top: 8px; }
   .znova { margin-top: 18px; background: none; border: 0; color: var(--rjava-svetla); font: 400 12px "Inter", sans-serif; text-decoration: underline; cursor: pointer; }
 
   .dan .sporocilo { display: none; }
@@ -191,9 +192,9 @@
   </div>
 
   <div class="pomoc">
-    <b>Da ti kljukice ostanejo:</b> odpri to stran v Safariju ali Chromu (ne v Instagramu) in jo dodaj na začetni zaslon.<br>
-    iPhone: <b>Deli → Dodaj na začetni zaslon</b>.<br>
-    Android: <b>⋮ → Dodaj na začetni zaslon</b>.
+    <p><b>Da ti kljukice ostanejo:</b> odpri to stran (kopiraj povezavo) najprej v Chromu ali Safariju (ne v Instagramu/Facebooku) in jo dodaj na začetni zaslon. V spletnem brskalniku ne briši podatkov brskanja.</p>
+    <p>Android: <b>⋮ → Namesti in ustvari bližnjico → Ustvari bližnjico → Dodaj</b>.</p>
+    <p>iPhone: <b>Deli → Dodaj na začetni zaslon (Add to Home Screen) → Dodaj (Add)</b>.</p>
   </div>
 
   <button class="znova" id="znova" type="button">Začni znova</button>
@@ -240,7 +241,7 @@
     html += '<div class="teden"><div class="teden-ime">' + (w + 1) + '. teden</div><div class="vrsta">';
     for (var k = 1; k <= 7; k++) {
       var m = w * 7 + k;
-      html += '<button type="button" class="dan' + (m === 28 ? ' zadnji' : '') + '" data-dan="' + m + '" aria-label="Dan ' + m + '"><span class="st">' + m + '</span>' + (m === 28 ? '<span class="sporocilo">Že 28 dni v prednosti. Zdaj pa samo dalje.</span>' : '') + '</button>';
+      html += '<button type="button" class="dan' + (m === 28 ? ' zadnji' : '') + '" data-dan="' + m + '" aria-label="Dan ' + m + '"><span class="st">' + m + '</span>' + (m === 28 ? '<span class="sporocilo">Si že v prednosti. Zdaj pa samo dalje.</span>' : '') + '</button>';
     }
     html += '</div></div>';
   }
