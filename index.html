@@ -93,7 +93,6 @@
   .pomoc { margin-top: 28px; padding: 16px; border-radius: 10px; background: #FBF6EE; font-size: 13.5px; line-height: 1.5; }
   .pomoc b { color: var(--bordo); }
   .pomoc p + p { margin-top: 8px; }
-  .znova { margin-top: 18px; background: none; border: 0; color: var(--rjava-svetla); font: 400 12px "Inter", sans-serif; text-decoration: underline; cursor: pointer; }
 
   .dan .sporocilo { display: none; }
 
@@ -127,7 +126,7 @@
     .dan.opravljen .sporocilo { color: var(--gorcica); }
     .dan.opravljen::after { top: 58%; width: 26%; height: 14%; }
     .dan.zadnji.opravljen::after { left: auto; right: 14px; top: 24px; width: 22px; height: 11px; transform: rotate(-45deg); }
-    .opomba, .gumbi, .pomoc, .znova { margin-left: 38px; max-width: 640px; }
+    .opomba, .gumbi, .pomoc { margin-left: 38px; max-width: 640px; }
   }
 
   /* ---------- tisk: A4 ležeče ---------- */
@@ -197,7 +196,6 @@
     <p>iPhone: <b>Deli → Dodaj na začetni zaslon (Add to Home Screen) → Dodaj (Add)</b>.</p>
   </div>
 
-  <button class="znova" id="znova" type="button">Začni znova</button>
 </main>
 
 <!-- ================= TISK (A4 ležeče) ================= -->
@@ -230,7 +228,7 @@
     for (var d = 1; d <= 7; d++) {
       var n = t * 7 + d;
       h += '<div class="p-dan' + (n === 28 ? ' zadnji' : '') + '"><small>DAN<b>' + n + '</b></small>' +
-           (n === 28 ? '<em>Že 28 dni v prednosti. Zdaj pa samo dalje.</em>' : '') + '<span class="kv"></span></div>';
+           (n === 28 ? '<em>Si že v prednosti. Zdaj pa samo dalje.</em>' : '') + '<span class="kv"></span></div>';
     }
   }
   pm.innerHTML = h;
@@ -285,12 +283,6 @@
     if (opomba.value.trim()) stanje.opombe[izbran] = opomba.value; else delete stanje.opombe[izbran];
     shrani();
     for (var i = 0; i < gumbi.length; i++) if (+gumbi[i].dataset.dan === izbran) gumbi[i].classList.toggle("ima-opombo", !!stanje.opombe[izbran]);
-  });
-
-  document.getElementById("znova").addEventListener("click", function () {
-    if (confirm("Res začneš znova? Kljukice, cilj in opombe se izbrišejo.")) {
-      stanje = { dni: {}, opombe: {} }; izbran = 1; cilj.value = ""; shrani(); osvezi();
-    }
   });
 
   // prvi nekljukani dan je izbran ob odprtju
